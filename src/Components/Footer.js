@@ -1,169 +1,210 @@
-import React, { useContext } from 'react'
-import { FaInstagram,FaLinkedinIn,FaGithub } from "react-icons/fa";
-import {
-  MDBFooter,
-  MDBContainer,
-  MDBInput,
-  MDBCol,
-  MDBRow,
-  MDBBtn
-} from 'mdb-react-ui-kit';
-import { FilterDataContext } from '../Context/CreateContext'
-import{Link } from 'react-router-dom'
-import './Footer.css'
+import React from 'react';
+import { FaInstagram, FaLinkedinIn, FaGithub } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { useFrontendCategories } from '../hooks/useCategories';
+
 export default function Footer() {
+  const { data: categoriesData } = useFrontendCategories();
+  const categories = categoriesData?.data || [];
 
-    const {allData,handleFilterAll} = useContext(FilterDataContext)
-    const getUniqueData = (data, name) => {
-        let list = data.map((p) => p[name])
-        if (name !== 'price') {
-            list = ['ALL', ...new Set(list)]
-            return list
-        }
-        return list
-    }
-    const categoryList = getUniqueData(allData, "category")
   return (
-    <MDBFooter className='text-center' color='white' bgColor='dark'>
-      <MDBContainer className='p-4'>
-        <section className='mb-4 '>
-        <Link to='https://www.instagram.com/__tushar__4369/'>
-            <FaInstagram className='contact_icons mx-2'></FaInstagram>
-            </Link>
-            <Link to='https://www.linkedin.com/in/mr-tushar-903636280/'>
-            <FaLinkedinIn className='contact_icons mx-2'></FaLinkedinIn>
-            </Link>
-            <Link to="https://github.com/anonymous9076">
-            <FaGithub className='contact_icons mx-2'></FaGithub>
-            </Link>
-          
-        </section>
+    <footer className="bg-gray-900 text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-        <section className=''>
-          <form action=''>
-          <MDBCol size="auto">
-                <p className='pt-2'>
-                  <strong>Subscribe for latest updates</strong>
-                </p>
-              </MDBCol>
-            <MDBRow className='d-flex justify-content-center'>
-            <MDBCol size="auto">
-                <p className='pt-2'>
-                  <strong>Email-address</strong>
-                </p>
-              </MDBCol>
-              <MDBCol md='5' start>
-               
-                <MDBInput contrast type='email'  className='mb-4' />
-              </MDBCol>
+        {/* Social Media Icons */}
+        <div className="flex justify-center space-x-6 mb-8">
+          <a
+            href="https://www.instagram.com/__tushar__4369/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-white transition-colors duration-300"
+          >
+            <FaInstagram className="w-8 h-8" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/mr-tushar-903636280/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-white transition-colors duration-300"
+          >
+            <FaLinkedinIn className="w-8 h-8" />
+          </a>
+          <a
+            href="https://github.com/anonymous9076"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-white transition-colors duration-300"
+          >
+            <FaGithub className="w-8 h-8" />
+          </a>
+        </div>
 
-              <MDBCol size="auto">
-                <MDBBtn outline color='light' type='submit' className='mb-4'>
-                  Subscribe
-                </MDBBtn>
-              </MDBCol>
-            </MDBRow>
-          </form>
-        </section>
-
-        <section className='mb-4'>
-        <p>
-               Your One-Stop Destination for Exclusive One Piece Anime Merchandise. Set sail on an adventure with our collection of authentic, high-quality products inspired by the beloved One Piece series."
+        {/* Newsletter Subscription */}
+        <div className="mb-12">
+          <div className="max-w-md mx-auto">
+            <p className="text-center text-lg font-semibold mb-4">
+              Subscribe for latest updates
             </p>
-        </section>
+            <form className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="flex-1 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300"
+              />
+              <button
+                type="submit"
+                className="px-6 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors duration-300 shadow-lg hover:shadow-xl"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
 
-        <section className=''>
-          <MDBRow>
-            <MDBCol lg='3' md='6' className='mb-4 mb-md-0'>
-              <h5 className='text-uppercase'>yo</h5>
+        {/* Description */}
+        <div className="text-center mb-12">
+          <p className="text-gray-400 max-w-3xl mx-auto">
+            Your One-Stop Destination for Exclusive Comic Merchandise. Dive into an adventure with our collection of authentic, high-quality products inspired by your favorite series.
+          </p>
+        </div>
 
-              <ul className='list-unstyled mb-0'>
-                <li>
-                <Link style={{ textDecoration: 'none', color: 'white' }} to="/login" className='text-white'>
-                    Login
+        {/* Footer Links */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+
+          {/* Account Links */}
+          <div>
+            <h5 className="text-lg font-semibold mb-4 uppercase">Account</h5>
+            <ul className="space-y-2">
+              <li>
+                <Link
+                  to="/login"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  Login
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/signin"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  Sign Up
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="#!"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  Career
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#!"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  Become Seller
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Categories */}
+          <div>
+            <h5 className="text-lg font-semibold mb-4 uppercase">Categories</h5>
+            <ul className="space-y-2">
+              {categories.slice(0, 5).map((category) => (
+                <li key={category._id}>
+                  <Link
+                    to={`/sc?category=${category.slug}`}
+                    className="text-gray-400 hover:text-white transition-colors duration-300"
+                  >
+                    {category.name}
                   </Link>
                 </li>
-                <li>
-                <Link style={{ textDecoration: 'none', color: 'white' }} to="/signin" className='text-white'>
-                    signin
-                  </Link>
-                </li>
-                <li>
-                  <a href='#!' className='text-white'>
-                    career
-                  </a>
-                </li>
-                <li>
-                  <a href='#!' className='text-white'>
-                    become seller
-                  </a>
-                </li>
-              </ul>
-            </MDBCol>
+              ))}
+            </ul>
+          </div>
 
-            <MDBCol lg='3' md='6' className='mb-4 mb-md-0'>
-              <h5 className='text-uppercase'>Categories</h5>
+          {/* Overview */}
+          <div>
+            <h5 className="text-lg font-semibold mb-4 uppercase">Overview</h5>
+            <ul className="space-y-2">
+              <li>
+                <a
+                  href="http://tushar1292.netlify.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  About
+                </a>
+              </li>
+              <li>
+                <Link
+                  to="/chat"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  AI Chat
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/support"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  24/7 Support
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/help"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  Help Line
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-              <ul className='list-unstyled mb-0'>
-              {categoryList.map((p)=>
-                        <li onClick={(e)=>handleFilterAll(e,'category',p)} ><Link to='/sc' style={{textDecoration:'none', color:'white'}}>{p}</Link></li>
-                        )}
-              </ul>
-            </MDBCol>
-
-            <MDBCol lg='3' md='6' className='mb-4 mb-md-0'>
-              <h5 className='text-uppercase'>Overview</h5>
-
-              <ul className='list-unstyled mb-0'>
-                <li>
-                  <Link target='_blank' to='http://tushar1292.netlify.app' className='text-white'>
-                    About
-                    </Link>
-                </li>
-                <li>
-                  <Link to='' className='text-white'>
-                    Ai chat
-                  </Link>
-                </li>
-                <li>
-                  <Link to='' className='text-white'>
-                    24/7 support
-                  </Link>
-                </li>
-                <li>
-                  <Link to='' className='text-white'>
-                    help-line
-                  </Link>
-                </li>
-              </ul>
-            </MDBCol>
-
-            <MDBCol lg='3' md='6' className='mb-4 mb-md-0'>
-              <h5 id='contactme' className='text-uppercase'>Contact us</h5>
-
-              <ul className='list-unstyled mb-0'>
-                <li>
-                  <a href='#!' className='text-white'>
-                    (+91)8264829755
-                  </a>
-                </li>
-                <li>
-                  <a href='#!' className='text-white'>
-                    tushar32234@gmail.com
-                  </a>
-                </li>
-              </ul>
-            </MDBCol>
-          </MDBRow>
-        </section>
-      </MDBContainer>
-
-      <div className='text-center p-3' style={{ backgroundColor:'rgba(0, 0, 0, 0.2)' }}>
-        © 2023 Copyright:
-        <a className='text-white' href='https://piratestore.netlify.app/'>
-          piratestore.com
-        </a>
+          {/* Contact Us */}
+          <div>
+            <h5 className="text-lg font-semibold mb-4 uppercase">Contact Us</h5>
+            <ul className="space-y-2">
+              <li>
+                <a
+                  href="tel:+918264829755"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  (+91) 8264829755
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:tushar32234@gmail.com"
+                  className="text-gray-400 hover:text-white transition-colors duration-300"
+                >
+                  tushar32234@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </MDBFooter>
+
+      {/* Copyright */}
+      <div className="bg-black/20 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+          © 2024 Copyright:{' '}
+          <a
+            href="https://piratestore.netlify.app/"
+            className="text-white hover:text-primary-400 transition-colors duration-300"
+          >
+            comicstore.com
+          </a>
+        </div>
+      </div>
+    </footer>
   );
 }
